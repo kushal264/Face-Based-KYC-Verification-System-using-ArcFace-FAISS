@@ -141,16 +141,6 @@ Reduce nprobe, decrease recall, a little.
 
 This enables speed vs accuracy tradeoff which is precisely the way production systems operate.
 
-📁 Project Structure
-├── doc_postprocess.py          # Mitigate misclassifications in document images
-├── live_detect.py                  # Live face image detectors.
-├── check.py                # FAISS-based checking and reporting.
-├── embeddings/
-|human|>|human|>|human|>|human|>|human|>|human|>|human|>|human|>|human|>|human|>|human|>|human|>|human|>|human|>|human|>|human|>
-└── live embedding.npy       # Live face embedding
-└── live_embedding.npy     # 512-D embedding in CSV format.
-├── faiss_cluster_report.json# Explainable clustering report
-└── README.md
 
 ▶️ Execution Flow
 1) Preprocess Documents (one time)
