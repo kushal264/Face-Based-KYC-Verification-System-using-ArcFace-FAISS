@@ -1,71 +1,76 @@
 # Face-Based-KYC-Verification-System-using-ArcFace-FAISS
-This project deploys a single, explainable, and industry-consistent face-based KYC (Know Your Customer) deployment based on deep learning face embeddings and FAISS (Facebook AI Similarity Search). to identify large-scale identities in seconds.
+A production-style Face KYC (Know Your Customer) verification system built using deep learning face embeddings and FAISS vector search to identify identities in milliseconds.
 
-It is meant to be efficient with small datasets through to crore-scale users and is based on similar practices as other real-world fintech and biometric systems.
+The system generates 512-dimensional facial embeddings using ArcFace and performs high-speed similarity search with FAISS, enabling scalable identity verification from thousands to millions of users.
+
+This project simulates how modern fintech and biometric authentication systems operate in production environments.
 
 🚀 Key Features
 
-✅ Face recognition and embedding with InsightFace (Buffalo model - ArcFace)
+✅ Deep Learning Face Recognition using InsightFace (ArcFace – Buffalo model)
 
-✅ 512-D face representation with strong identity representation.
+✅ 512-Dimensional Face Embeddings for robust identity representation
 
-✅ Fast search of similarities with the FAISS IVF indexing.
+✅ High-Speed Vector Search using FAISS
 
-✅ Face matching using the cosine similarity.
+✅ Cosine Similarity Matching for accurate identity comparison
 
-✅ Explainable clustering (centroids, clusters, searched partitions)
+✅ FastAPI Backend for real-time verification APIs
 
-✅ Scalable (millions to crores of users) in design.
+✅ React Frontend for uploading and verifying faces
 
-✅ Auditable and reportable embeddings and reports.
+✅ Scalable Design capable of handling millions of users
 
-Thought Processes System Architecture.
+✅ Explainable & Auditable Pipeline
+
+🧠 System Architecture
+
 Face Image
-   ↓
-Face Recognition (CNN)
-   ↓
-ArcFace (Buffalo Model)
-   ↓
+↓
+Face Detection & Alignment (InsightFace)
+↓
+Deep CNN (ArcFace Model)
+↓
 512-D Face Embedding
-   ↓
-FAISS IVF Index (Clusters + Centroids)
-   ↓
-Cosine Similarity Matching
-   ↓
-Identity Verification
+↓
+FAISS Vector Index
+↓
+Cosine Similarity Search
+↓
+Identity Verification API
+↓
+Frontend Result Display
 
-📦 Technologies Used
-🔹 Deep Learning
+🏗️ Tech Stack
+🔹 AI / Deep Learning
 
-InsightFace (Buffalo model)
+InsightFace (ArcFace / Buffalo Model)
 
-Face recognition based on ArcFace.
+ONNX Runtime
 
-Embeds vectors of 512-dimensional vectors.
-
-Accuracy and strength in the industry.
+Face Embeddings (512-D vectors)
 
 🔹 Vector Search
 
 FAISS (Facebook AI Similarity Search)
 
-IVF (Inverted File Index)
+Approximate Nearest Neighbor Search
 
-Search in Efficient Approximate Nearest Neighbor (ANN)
+IVF Indexing
 
-Optimized to handle high volume data (millions+ vectors)
+🔹 Backend
 
-🔹 Similarity Metric
-
-Cosine Similarity
-
-Compare embeddings Angularity. Compare between two or more embeddings.
-
-Unscaled and suited to normalized face vectors.
-
-🔹 Libraries
+FastAPI
 
 Python
+
+🔹 Frontend
+
+React.js
+
+Axios
+
+🔹 Libraries
 
 OpenCV
 
@@ -73,132 +78,170 @@ NumPy
 
 Pandas
 
-FAISS
+🔹 Tools
 
-InsightFace
+Git
 
-ONNX Runtime
+GitHub
 
-🧬 The Algorithms of Face Embeddings (ArcFace / Buffalo)
+🧬 Face Embedding Algorithm (ArcFace)
 
-The image is also detected and aligned with face.
+1️⃣ The system detects and aligns a face from the image.
 
-A deep CNN (arcface based on ResNet) passes the Image.
+2️⃣ The aligned face is passed through a deep CNN based on ResNet architecture.
 
-Network returns a 512 D floating point vector.
+3️⃣ The network outputs a 512-dimensional embedding vector.
 
-Every dimension denotes a studied facial feature.
+4️⃣ The vector represents semantic facial features rather than raw pixels.
 
-Embedding Cosine similarity is L2-normalized.
+5️⃣ All embeddings are L2 normalized before similarity comparison.
 
-These embeddings are not raw pixels, they are semantic face representations which have been trained on millions of faces.
+These embeddings are trained on millions of faces, enabling robust identity recognition.
 
-🔍 Why Cosine Similarity?
+📏 Why Cosine Similarity?
 
-Cosine similarity compares the direction and not the magnitude of two embeddings.
+Cosine similarity compares the direction between vectors instead of magnitude, which is ideal for normalized embeddings.
 
-cosine_similarity
+Formula:
 
-cosine_similarity(A,B)=
-∣∣A∣∣⋅∣∣B∣∣
-A⋅B
-	​
-Range: [-1, 1]
+cos(A,B) = (A · B) / (||A|| ||B||)
 
-Increased value = increased similarity.
+Range:
 
-Mostly used with normalized embeddings (this project applies it).
+1 → identical faces
 
-⚡ Why FAISS? (Scalability Explained)
+0 → unrelated
 
-At scale, brutality comparison is infeasible.
+-1 → opposite vectors
 
-Dataset size	Brute force	FAISS IVF.
-10k faces	OK	Very fast
+Since face embeddings are normalized, cosine similarity works extremely well for biometric matching.
+
+⚡ Why FAISS? (Scalability)
+
+Brute force search becomes extremely slow at large scale.
+
+Dataset Size	Brute Force	FAISS
+10K faces	Fast	Very fast
 1M faces	Slow	Fast
-10M+ challenges	Unattainable	Realistic.
-FAISS IVF Strategy:
+10M+ faces	Impractical	Scalable
+FAISS IVF Strategy
 
-Embeddings in clusters are nlisted into nlist clusters.
+FAISS uses clustering to reduce search space:
 
-Each cluster has a centroid
+1️⃣ Embeddings are divided into nlist clusters
 
-In search, nprobe closest clusters are searched.
+2️⃣ Each cluster has a centroid
 
-Cuts down computation of millions to thousands.
+3️⃣ During search, only nprobe nearest clusters are scanned
 
-This empowers millisecond scale search even of crore scale data.
+This reduces comparisons from millions → thousands.
+
+Result:
+
+⚡ Millisecond-level identity search
 
 🔧 Important FAISS Parameters
 
-nlist → Number of clusters
+nlist
+Number of clusters in the index.
 
-nprobe Number of clusters probed during query.
+nprobe
+Number of clusters searched during query.
 
-Increased nprobe = increased accuracy at a cost of slightly slower.
+Higher nprobe → better accuracy but slightly slower.
 
-Reduce nprobe, decrease recall, a little.
+Lower nprobe → faster search but lower recall.
 
-This enables speed vs accuracy tradeoff which is precisely the way production systems operate.
-
+This allows speed vs accuracy tradeoff used in real production systems.
 
 ▶️ Execution Flow
-1) Preprocess Documents (one time)
+1️⃣ Preprocess Document Faces
 python doc_preprocess.py
 
-2️⃣ Capture Live Face
-python live_capture.py
+This extracts embeddings and stores them.
 
-3️⃣ Verify Identity
-python verify.py
+2️⃣ Start FastAPI Server
+uvicorn main:app --reload
 
+API available at:
+
+http://127.0.0.1:8000
+3️⃣ Start React Frontend
+npm start
+
+Upload a face image and verify identity.
+
+🌐 API Endpoint
+POST /verify
+
+Uploads an image and returns the closest identity matches.
+
+Example response:
+
+{
+  "status": "success",
+  "top_matches": [
+    {
+      "person": "John Doe",
+      "document": "passport",
+      "similarity": 0.91
+    }
+  ]
+}
 📊 Explainability & Reporting
 
-The system generates:
+The system records important verification metadata:
 
-Cluster centroids (512-D)
+Face embeddings
 
-Document cluster assignments.
+Cluster assignments
 
-Clusters checked in the verification.
+Similarity scores
 
-Final similarity scores
+Matched identities
 
-All stored in:
+Stored in:
 
 faiss_cluster_report.json
 
-
-This turns the system into a system that can be audited and made transparent, which can be used in compliance use-cases.
+This makes the system auditable and transparent, which is important for fintech compliance systems.
 
 🏦 Real-World Use Cases
 
-Banks/fintechs KYC validation.
+✔ Bank & Fintech KYC verification
+✔ Fraud detection systems
+✔ User onboarding platforms
+✔ Biometric authentication
+✔ Access control systems
+✔ Large-scale biometric identity databases
 
-Identity matching and fraud detection.
+📈 Scalability
 
-User onboarding systems
+The system is designed to scale easily.
 
-authentication Access control
+Supports millions of embeddings
 
-Massive Biometric databases.
+FAISS index can be saved and reloaded
 
-Scalability: Scale can be extended ad hoc; Production Readiness: Scale can be grown with minimal limit.
+New users can be added incrementally
 
-Allows adding of users in a linear manner.
-
-Index may be saved and reloaded.
-
-Crores of users, millions of users.
-
-Fits real-life biometric designs.
+Suitable for large biometric systems
 
 🧑‍💻 Author
 
 Kushal Kadyan
-AI / ML Engineer (Internship Project)
-Concentrating on: Face Recognition · FAISS · Scalable AI Systems.
 
+AI / ML Engineer (Internship Project)
+
+Focus Areas:
+
+Face Recognition
+
+FAISS Vector Search
+
+Scalable AI Systems
+
+ML Deployment
 📜 License
 
 The proposed project is an educational and research project.
